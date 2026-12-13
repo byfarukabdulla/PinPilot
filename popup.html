@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PinPilot</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="Logo" class="brand-logo" />
+      <h1>PinPilot</h1>
+    </div>
+    <div class="header-right">
+      <span class="version-tag">v 1.0.0</span>
+      <button type="button" id="infoBtn" class="info-btn" title="About PinPilot">i</button>
+    </div>
+  </header>
+
+  <section id="infoPanel" class="card info-card hidden">
+    <div class="info-header">ABOUT PINPILOT</div>
+    <p class="info-text">
+      Made with hate by <strong>Faruk</strong> —
+      <a
+        href="https://byfarukabdulla.vercel.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="info-link"
+      >woho got your attention</a>.
+    </p>
+    <p class="info-footer">btw thanks too use this</p>
+  </section>
+
+  <!-- Shown on other websites: choose Auto Scroller or Pin Downloader -->
+  <main id="viewChooser" class="chooser-view hidden">
+    <section class="card chooser-card">
+      <h2>Choose Mode</h2>
+      <p class="chooser-sub">Select a tool to launch</p>
+      <div class="chooser-grid">
+        <button type="button" id="chooseScrollerBtn" class="chooser-btn">
+          <div class="chooser-left">
+            <span class="chooser-title">AUTO SCROLLER</span>
+            <span class="chooser-desc">Hands-free Reels, Shorts, TikTok &amp; FB</span>
+          </div>
+          <span class="chooser-arrow">→</span>
+        </button>
+        <button type="button" id="choosePinBtn" class="chooser-btn chooser-btn-crimson">
+          <div class="chooser-left">
+            <span class="chooser-title">PIN DOWNLOADER</span>
+            <span class="chooser-desc">Open Pinterest &amp; grab videos</span>
+          </div>
+          <span class="chooser-arrow">→</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Auto Scroller View -->
+  <main id="viewScroller" class="scroller-view hidden">
+    <section class="card status-bar-card">
+      <div class="status-bar-row">
+        <div class="platform-status">
+          <span id="platformSquare" class="platform-square"></span>
+          <span id="platformStatusText">Checking active tab...</span>
+        </div>
+        <button type="button" id="backToChooserBtn" class="back-btn hidden">← Modes</button>
+      </div>
+    </section>
+
+    <section class="card scroller-main-card">
+      <button type="button" id="toggleAutoScrollBtn" class="btn btn-secondary btn-block">
+        Enable Auto Scroll
+      </button>
+      <button type="button" id="pauseAutoScrollBtn" class="btn btn-secondary btn-block" disabled>
+        Pause Auto Scroll
+      </button>
+
+      <div class="auto-enable-row">
+        <span>Auto-enable on supported pages</span>
+        <label class="switch">
+          <input type="checkbox" id="autoEnableToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <button type="button" id="resetAutoScrollBtn" class="btn btn-danger btn-block">
+        Reset to Default
+      </button>
+    </section>
+
+    <section class="card speed-card">
+      <div class="speed-header">
+        <h2>Playback Speed</h2>
+        <span id="speedValueBox" class="speed-value-box">1.0</span>
+      </div>
+      <input
+        type="range"
+        id="playbackSpeedSlider"
+        class="speed-slider"
+        min="0.5"
+        max="3.0"
+        step="0.1"
+        value="1.0"
+      />
+      <div class="speed-caption">Adjust video playback speed</div>
+    </section>
+
+    <section class="card quick-links-card">
+      <h2>Quick Links</h2>
+      <div class="quick-links-grid">
+        <button type="button" class="quick-link-btn" data-url="https://www.instagram.com/reels/" title="Instagram Reels">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Reels</span>
+        </button>
+        <button type="button" class="quick-link-btn" data-url="https://www.youtube.com/shorts/" title="YouTube Shorts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2.5" y="5" width="19" height="14" />
+            <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Shorts</span>
+        </button>
+        <button type="button" class="quick-link-btn" data-url="https://www.tiktok.com/" title="TikTok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M14 4v10.5a3.5 3.5 0 1 1-3-3.46" />
+            <path d="M14 4c1 2.2 2.8 3.5 5 3.8" />
+          </svg>
+          <span>TikTok</span>
+        </button>
+        <button type="button" class="quick-link-btn" data-url="https://www.facebook.com/reel/" title="Facebook Reels">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" />
+            <path d="M14 21v-7h2.5l.5-3H14V9.5c0-.9.3-1.5 1.5-1.5H17V5.3c-.3 0-1.2-.3-2.3-.3-2.3 0-3.7 1.4-3.7 4V11H8.5v3H11v7" />
+          </svg>
+          <span>FB Reels</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="popup.js"></script>
+</body>
+</html>

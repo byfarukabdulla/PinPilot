@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PinPilot</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="icons/icon48.png" alt="Logo" class="brand-logo" />
+      <div class="brand-text">
+        <h1>PinPilot</h1>
+      </div>
+    </div>
+    <div class="header-right">
+      <span id="countBadge" class="badge">0 queued</span>
+      <span class="version-tag">v 1.0.0</span>
+      <button type="button" id="infoBtn" class="info-btn" title="About PinPilot">i</button>
+    </div>
+  </header>
+
+  <section id="infoPanel" class="card info-card hidden">
+    <div class="info-header">ABOUT PINPILOT</div>
+    <p class="info-text">
+      Made with hate by <strong>Faruk</strong> —
+      <a
+        href="https://byfarukabdulla.vercel.app"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="info-link"
+      >woho got your attention</a>.
+    </p>
+    <p class="info-footer">btw thanks too use this</p>
+  </section>
+
+  <!-- 2-Mode Switcher -->
+  <nav class="mode-tabs" role="tablist">
+    <button type="button" id="tabPinterest" class="mode-tab active" data-mode="pinterest">
+      PINTEREST
+    </button>
+    <button type="button" id="tabScroller" class="mode-tab" data-mode="autoscroller">
+      AUTO SCROLLER
+    </button>
+  </nav>
+
+  <!-- MODE 1: PINTEREST GRABBER -->
+  <main id="viewPinterest" class="mode-view">
+    <section class="card hero-card">
+      <div class="toggle-row">
+        <div>
+          <div class="toggle-title">Click-to-Grab Mode</div>
+          <div class="toggle-sub">Click videos on Pinterest to queue links without opening or downloading yet</div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="grabModeToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <label class="option-row" style="margin-top: 8px; padding-bottom: 0;">
+        <span>Videos only (ignore image pins)</span>
+        <input type="checkbox" id="videosOnlyToggle" checked />
+      </label>
+      <label class="option-row" style="padding-bottom: 0;">
+        <span>Ask where to save (Save As dialog)</span>
+        <input type="checkbox" id="saveAsToggle" checked />
+      </label>
+    </section>
+
+    <section class="card file-card">
+      <div class="file-header">
+        <h2>Save Folder &amp; history.txt</h2>
+        <span id="folderStatus" class="file-status">Downloads/Pinterest_Videos</span>
+      </div>
+      <div class="folder-input-row">
+        <input
+          type="text"
+          id="folderNameInput"
+          class="folder-input"
+          placeholder="Subfolder in Downloads (e.g. Pinterest_Videos)"
+          value="Pinterest_Videos"
+        />
+      </div>
+      <div class="btn-row">
+        <button type="button" id="selectFolderBtn" class="btn btn-primary">Pick PC Folder</button>
+        <button type="button" id="openFolderBtn" class="btn btn-secondary">Open Folder</button>
+        <button type="button" id="exportBtn" class="btn btn-secondary">Export .txt</button>
+        <button type="button" id="clearBtn" class="btn btn-danger">Clear</button>
+      </div>
+      <div id="folderHint" class="folder-hint"></div>
+    </section>
+
+    <section class="card batch-card">
+      <div class="batch-row">
+        <label class="select-all-label">
+          <input type="checkbox" id="selectAllToggle" checked />
+          <span>Select All</span>
+        </label>
+        <button type="button" id="downloadSelectedBtn" class="btn btn-download">Download Selected (0)</button>
+      </div>
+      <div id="progressText" class="progress-text"></div>
+    </section>
+
+    <section class="history-section">
+      <div class="history-header">
+        <h2>Grabbed Queue</h2>
+      </div>
+      <ul id="historyList" class="history-list">
+        <li class="empty-state">Turn on Click-to-Grab Mode and click Pinterest videos to queue them!</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- MODE 2: AUTO SCROLLER -->
+  <main id="viewScroller" class="mode-view hidden">
+    <section class="card status-bar-card">
+      <div class="platform-status">
+        <span id="platformSquare" class="platform-square"></span>
+        <span id="platformStatusText">Checking active tab...</span>
+      </div>
+    </section>
+
+    <section class="card scroller-main-card">
+      <button type="button" id="toggleAutoScrollBtn" class="btn btn-primary btn-block">
+        Enable Auto Scroll
+      </button>
+      <button type="button" id="pauseAutoScrollBtn" class="btn btn-secondary btn-block">
+        Pause Auto Scroll
+      </button>
+
+      <div class="auto-enable-row">
+        <span>Auto-enable on supported pages</span>
+        <label class="switch">
+          <input type="checkbox" id="autoEnableToggle" />
+          <span class="slider"></span>
+        </label>
+      </div>
+      <button type="button" id="resetAutoScrollBtn" class="btn btn-danger btn-block">
+        Reset to Default
+      </button>
+    </section>
+
+    <section class="card speed-card">
+      <div class="speed-header">
+        <h2>Playback Speed</h2>
+        <span id="speedValueBox" class="speed-value-box">1.0</span>
+      </div>
+      <input
+        type="range"
+        id="playbackSpeedSlider"
+        class="speed-slider"
+        min="0.5"
+        max="3.0"
+        step="0.1"
+        value="1.0"
+      />
+      <div class="speed-caption">Adjust video playback speed</div>
+    </section>
+
+    <section class="card quick-links-card">
+      <h2>Quick Links</h2>
+      <div class="quick-links-grid">
+        <button type="button" class="quick-link-btn" data-url="https://www.instagram.com/reels/" title="Instagram Reels">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Reels</span>
+        </button>
+        <button type="button" class="quick-link-btn" data-url="https://www.youtube.com/shorts/" title="YouTube Shorts">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2.5" y="5" width="19" height="14" />
+            <polygon points="10,9 16,12 10,15" fill="currentColor" stroke="none" />
+          </svg>
+          <span>Shorts</span>
+        </button>
+        <button type="button" class="quick-link-btn" data-url="https://www.tiktok.com/" title="TikTok">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M14 4v10.5a3.5 3.5 0 1 1-3-3.46" />
+            <path d="M14 4c1 2.2 2.8 3.5 5 3.8" />
+          </svg>
+          <span>TikTok</span>
+        </button>
+        <button type="button" class="quick-link-btn" data-url="https://www.facebook.com/reel/" title="Facebook Reels">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="3" width="18" height="18" />
+            <path d="M14 21v-7h2.5l.5-3H14V9.5c0-.9.3-1.5 1.5-1.5H17V5.3c-.3 0-1.2-.3-2.3-.3-2.3 0-3.7 1.4-3.7 4V11H8.5v3H11v7" />
+          </svg>
+          <span>FB Reels</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

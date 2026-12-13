@@ -1,0 +1,53 @@
+/* Floating toast & grab-mode indicator for Pinterest */
+#pvg-toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.pvg-toast {
+  background: #060608;
+  color: #fafafa;
+  border: 1px solid #5c1022;
+  border-left: 4px solid #dc143c;
+  padding: 10px 14px;
+  border-radius: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  max-width: 300px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.pvg-toast.pvg-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pvg-toast.pvg-success {
+  border-left-color: #22c55e;
+}
+
+.pvg-toast.pvg-warn {
+  border-left-color: #f59e0b;
+}
+
+.pvg-toast.pvg-error {
+  border-left-color: #ef4444;
+}
+
+body.pvg-grab-active [data-test-id="pin"]:hover,
+body.pvg-grab-active [data-grid-item="true"]:hover {
+  outline: 2px solid #dc143c !important;
+  outline-offset: -2px;
+  border-radius: 0;
+  cursor: crosshair !important;
+}
